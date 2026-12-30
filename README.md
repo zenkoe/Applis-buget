@@ -7,6 +7,10 @@ Aucune permission, aucun accès à Internet : les données sont dans un fichier 
 - `Store.kt`, `BudgetViewModel.kt` : enregistrement, sauvegarde, export.
 - `ui/` : les écrans.
 
+## Télécharger
+
+[MonBudget.apk](https://github.com/zenkoe/Applis-buget/raw/main/telechargement/MonBudget.apk) (version 1.1), à installer par-dessus la version précédente.
+
 ## Construire
 
 Créer `local.properties` avec `sdk.dir=/chemin/vers/le/sdk`, puis :
