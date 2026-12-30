@@ -24,23 +24,31 @@ jobs:
           java-version: 21
           cache: gradle
 
+      - name: Tester
+        run: ./gradlew --console=plain testDebugUnitTest
+
+      # Sans les deux secrets (voir README), on s'arrête aux tests.
       - name: Préparer la clé de signature
+        id: cle
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::error::Ajoutez les secrets KEYSTORE_BASE64 et KEYSTORE_PASSWORD (voir README)."
-            exit 1
+            echo "::notice::Pas de clé de signature : tests seulement, rien n'est publié."
+            exit 0
           fi
           mkdir -p keystore
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > keystore/mon-budget.jks
           printf 'password=%s\n' "$KEYSTORE_PASSWORD" > keystore/keystore.properties
+          echo "presente=true" >> "$GITHUB_OUTPUT"
 
-      - name: Tester et construire
-        run: ./gradlew --console=plain testDebugUnitTest assembleRelease
+      - name: Construire
+        if: steps.cle.outputs.presente == 'true'
+        run: ./gradlew --console=plain assembleRelease
 
       - name: Publier
+        if: steps.cle.outputs.presente == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

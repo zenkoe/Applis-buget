@@ -15,10 +15,16 @@ Créer `local.properties` avec `sdk.dir=/chemin/vers/le/sdk`, puis :
 
 L'APK est dans `app/build/outputs/apk/release/`.
 
-## Mises à jour automatiques
+## GitHub Actions
 
-À chaque envoi sur `main`, `.github/workflows/apk.yml` lance les tests, construit l'APK signé et le publie dans les
-Releases. Si un test échoue, rien n'est publié. Il faut deux secrets dans Settings > Secrets and variables > Actions :
+À chaque envoi sur `main`, `.github/workflows/apk.yml` lance les tests. L'APK est construit et signé à la main :
+
+    BUILD_NUMBER=2 ./gradlew assembleRelease
+
+`BUILD_NUMBER` doit augmenter à chaque version (la 1.1 utilisait 1).
+
+Facultatif : avec ces deux secrets dans Settings > Secrets and variables > Actions, l'APK est aussi publié
+automatiquement dans les Releases.
 
 - `KEYSTORE_BASE64` : le contenu de `keystore/mon-budget.jks` en base64
 - `KEYSTORE_PASSWORD` : la valeur `password` de `keystore/keystore.properties`
