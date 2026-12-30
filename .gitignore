@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+.idea/
+.kotlin/
+# Clé de signature : à garder en lieu sûr, jamais dans un dépôt public.
+keystore/

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rien dans le cloud ; le transfert direct vers un nouveau téléphone reste possible. -->
+<data-extraction-rules>
+    <cloud-backup><exclude domain="root" path="." /><exclude domain="file" path="." /></cloud-backup>
+    <device-transfer><include domain="file" path="." /></device-transfer>
+</data-extraction-rules>
