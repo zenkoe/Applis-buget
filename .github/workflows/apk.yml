@@ -11,6 +11,14 @@ permissions:
 concurrency: apk
 
 jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test web/logic.test.mjs
+      - run: node web/version.mjs --check
+
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 30

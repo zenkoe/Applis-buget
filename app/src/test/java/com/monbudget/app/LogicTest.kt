@@ -79,4 +79,14 @@ class LogicTest {
         assertEquals(d, budgetJson.decodeFromString<AppData>(budgetJson.encodeToString(d)))
         assertTrue(d.toCsv().contains("2026-12-15;Dépense;\"Courses\";\"'=A1;\"\"x\"\"\";-12,34\r\n"))
     }
+
+    /** Le même fichier et les mêmes nombres sont vérifiés côté web dans web/logic.test.mjs. */
+    @Test fun `sauvegarde commune avec la version web`() {
+        val d = budgetJson.decodeFromString<AppData>(java.io.File("../web/exemple-sauvegarde.json").readText())
+        assertEquals(1107_11, d.balanceAt(LocalDate.of(2026, 12, 31)))
+        assertEquals(4127_03, d.balanceAt(LocalDate.of(2027, 3, 31)))
+        assertEquals(12, d.applyDue(LocalDate.of(2027, 3, 31)).operations.size)
+        // Réécrit par Android, le fichier garde exactement le même contenu.
+        assertEquals(java.io.File("../web/exemple-sauvegarde.json").readText().trim(), budgetJson.encodeToString(d))
+    }
 }

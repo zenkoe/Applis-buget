@@ -1,0 +1,184 @@
+{
+    "version": 1,
+    "opening": 25000,
+    "currency": "EUR",
+    "categories": [
+        {
+            "id": "housing",
+            "name": "Logement",
+            "emoji": "🏠",
+            "kind": "EXPENSE",
+            "limit": 0
+        },
+        {
+            "id": "groceries",
+            "name": "Courses",
+            "emoji": "🛒",
+            "kind": "EXPENSE",
+            "limit": 25000
+        },
+        {
+            "id": "transport",
+            "name": "Transport",
+            "emoji": "🚗",
+            "kind": "EXPENSE",
+            "limit": 0
+        },
+        {
+            "id": "bills",
+            "name": "Factures et abonnements",
+            "emoji": "💡",
+            "kind": "EXPENSE",
+            "limit": 0
+        },
+        {
+            "id": "restaurants",
+            "name": "Restaurants",
+            "emoji": "🍽️",
+            "kind": "EXPENSE",
+            "limit": 0
+        },
+        {
+            "id": "leisure",
+            "name": "Loisirs",
+            "emoji": "🎬",
+            "kind": "EXPENSE",
+            "limit": 0
+        },
+        {
+            "id": "health",
+            "name": "Santé",
+            "emoji": "💊",
+            "kind": "EXPENSE",
+            "limit": 0
+        },
+        {
+            "id": "clothes",
+            "name": "Vêtements",
+            "emoji": "👕",
+            "kind": "EXPENSE",
+            "limit": 0
+        },
+        {
+            "id": "savings",
+            "name": "Épargne",
+            "emoji": "🐷",
+            "kind": "EXPENSE",
+            "limit": 0
+        },
+        {
+            "id": "other-expense",
+            "name": "Autre",
+            "emoji": "📦",
+            "kind": "EXPENSE",
+            "limit": 0
+        },
+        {
+            "id": "salary",
+            "name": "Salaire",
+            "emoji": "💼",
+            "kind": "INCOME",
+            "limit": 0
+        },
+        {
+            "id": "benefits",
+            "name": "Aides et remboursements",
+            "emoji": "🤝",
+            "kind": "INCOME",
+            "limit": 0
+        },
+        {
+            "id": "other-income",
+            "name": "Autre revenu",
+            "emoji": "💰",
+            "kind": "INCOME",
+            "limit": 0
+        }
+    ],
+    "operations": [
+        {
+            "id": "op-1",
+            "kind": "INCOME",
+            "cents": 185000,
+            "label": "Salaire",
+            "categoryId": "salary",
+            "date": "2026-12-01",
+            "recurringId": "rec-1"
+        },
+        {
+            "id": "op-2",
+            "kind": "EXPENSE",
+            "cents": 64000,
+            "label": "Loyer",
+            "categoryId": "housing",
+            "date": "2026-12-03",
+            "recurringId": "rec-2"
+        },
+        {
+            "id": "op-3",
+            "kind": "EXPENSE",
+            "cents": 4280,
+            "label": "Marché « bio »",
+            "categoryId": "groceries",
+            "date": "2026-12-14",
+            "recurringId": null
+        }
+    ],
+    "recurrings": [
+        {
+            "id": "rec-1",
+            "kind": "INCOME",
+            "cents": 185000,
+            "label": "Salaire",
+            "categoryId": "salary",
+            "day": 1,
+            "next": "2027-01-01",
+            "everyMonths": 1,
+            "active": true
+        },
+        {
+            "id": "rec-2",
+            "kind": "EXPENSE",
+            "cents": 64000,
+            "label": "Loyer",
+            "categoryId": "housing",
+            "day": 3,
+            "next": "2027-01-03",
+            "everyMonths": 1,
+            "active": true
+        },
+        {
+            "id": "rec-3",
+            "kind": "EXPENSE",
+            "cents": 29999,
+            "label": "Assurance",
+            "categoryId": "bills",
+            "day": 31,
+            "next": "2027-02-28",
+            "everyMonths": 12,
+            "active": true
+        },
+        {
+            "id": "rec-4",
+            "kind": "EXPENSE",
+            "cents": 2500,
+            "label": "Sport",
+            "categoryId": "leisure",
+            "day": 5,
+            "next": "2026-09-05",
+            "everyMonths": 1,
+            "active": false
+        },
+        {
+            "id": "rec-5",
+            "kind": "EXPENSE",
+            "cents": 31009,
+            "label": "Impôts",
+            "categoryId": "other-expense",
+            "day": 31,
+            "next": "2026-12-31",
+            "everyMonths": 3,
+            "active": true
+        }
+    ]
+}

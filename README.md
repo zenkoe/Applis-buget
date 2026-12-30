@@ -11,6 +11,15 @@ Aucune permission, aucun accès à Internet : les données sont dans un fichier 
 
 [MonBudget.apk](https://github.com/zenkoe/Applis-buget/raw/main/telechargement/MonBudget.apk) (version 1.1), à installer par-dessus la version précédente.
 
+## Version web (iPhone, ordinateur)
+
+Dans `docs/` : une application web installable, sans dépendance, qui fonctionne hors ligne. Mêmes calculs et même format
+de sauvegarde que l'application Android. Les données restent dans le navigateur de l'appareil.
+
+- Mise en ligne : Settings > Pages > Deploy from a branch > `main`, dossier `/docs`.
+- Après chaque modification de `docs/` : `node web/version.mjs`, sinon les appareils gardent l'ancienne version.
+- Tests : `node --test web/logic.test.mjs`
+
 ## Construire
 
 Créer `local.properties` avec `sdk.dir=/chemin/vers/le/sdk`, puis :
